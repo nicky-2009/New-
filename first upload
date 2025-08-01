@@ -1,0 +1,9 @@
+from github import Github
+
+g = Github("nicky", "your_token")
+repo = g.get_user().get_repo("your_repo")
+
+with open("script.py", "r") as file:
+    content = file.read()
+
+repo.create_file("script.py", "Add script.py", content)
